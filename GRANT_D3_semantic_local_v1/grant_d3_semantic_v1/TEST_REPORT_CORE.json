@@ -1,0 +1,58 @@
+{
+  "package": "grant_d3_semantic_v1",
+  "date": "2026-12-13",
+  "status": "PASS",
+  "command": "python -m unittest -v test_d3_model",
+  "environment": {
+    "python": "3.12.16",
+    "torch": "2.5.1+cpu",
+    "transformers": "4.44.2",
+    "POT": "0.9.6.post1",
+    "device": "cpu",
+    "threads": 1,
+    "pretrained_weights": false,
+    "real_dataset": false
+  },
+  "tests_run": 21,
+  "tests_passed": 21,
+  "failures": 0,
+  "errors": 0,
+  "elapsed_test_seconds": 3.765,
+  "groups": {
+    "D3MigrationTests": 8,
+    "LocalEvidenceTests": 9,
+    "WindowTests": 4
+  },
+  "reference_definitions_textually_identical": 7,
+  "reference_shared_state_tensors_bitwise_equal": true,
+  "reference_forward_checked_ot_reg": [0.1, 0.002],
+  "reference_forward_tolerance": {"atol": 0.000002, "rtol": 0.00002},
+  "reference_equivalence_mode": {"variant": "d3_stats", "legacy_padding": true},
+  "all_variants_forward_and_backward": [
+    "main", "no_ot", "no_context", "no_compare", "mean_pool",
+    "no_local", "plain_local", "d3_stats"
+  ],
+  "main_gradient_checked_ot_reg": [0.1, 0.002],
+  "nonzero_gradient_paths": [
+    "landmarks", "landmark_scale", "text_lora", "vision_lora",
+    "local_projection", "local_mil", "temperature"
+  ],
+  "checkpoint_full_parameter_gradient_equivalence_ot_reg": 0.002,
+  "sha256": {
+    "uploaded_D3_source": "38e13c8c318502197d43653e4790a1e7df888d7a951b5ee61032dc501e1edbec",
+    "d3_reference.py": "cc9555b3d3088f026cf7d8621f5f356c2fd1a45d0a3ef9bb1005e7bb3cb82803",
+    "model.py": "67b840114f41bb8470ebad2acd2f4a2feeef6f7a538787ec0ddceebf271ce14a",
+    "local_evidence.py": "2b6565389ad6908e0f6a278731956f881c5a7506202241d507582576ad7ff7c0",
+    "test_d3_model.py": "9d074d03460f282c0f5de94775903f7fc89b698d6b7fef1b22b62af0c9b9b7de"
+  },
+  "not_validated": [
+    "real pretrained checkpoint", "real dataset accuracy", "generalization",
+    "CUDA/AMP", "GPU memory", "full training convergence"
+  ],
+  "notes": [
+    "Default legacy_padding=false applies the same PAD-key fix to every variant.",
+    "POT stopping semantics are retained; nonconvergence warns without changing epsilon.",
+    "The exact D3 source comparison uses the current test dependency versions.",
+    "Tiny-model test time is not a real-training throughput measurement."
+  ]
+}

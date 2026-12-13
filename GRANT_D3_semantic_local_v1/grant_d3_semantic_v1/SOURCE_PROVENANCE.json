@@ -1,0 +1,32 @@
+{
+  "source_filename": "D3_去代价加权差异.py",
+  "source_library_file_id": "libfile_a964996e3fa881918016ee7846956096",
+  "sha256": "38e13c8c318502197d43653e4790a1e7df888d7a951b5ee61032dc501e1edbec",
+  "included_copy": "source/D3_original.py",
+  "source_status": "Actual D3 supplied by user on 2026-12-13; replaces the earlier recovered-1.0 prototype as the implementation baseline.",
+  "class_function_sha256": {
+    "LoRALayer": "b774cf10f98c9c095b944c54704ef9ed3c3b3e92a03ebdaabf207e54e503298e",
+    "LoRALinear": "d99d06a8a7310b45add13223dfe60386ba4d18c6cf7eb7bb90faee394a1a4ed8",
+    "apply_lora_to_chinese_clip": "31c3b913d2708c758d219d326f19b2c36a53f90b5fe8c46555db47d0ddb951ea",
+    "OTKernelProjection": "3c60643f1bb4407e6d95abc06c996d3b2932ea961b96096b8738b297ecc036ef",
+    "DiscrepancyRAN": "0d0767f9cc706cf5f66f27d3d81e8040b5ea9ea1903554d5cf376ee28cb948d9",
+    "Consistency": "82ce38152ac16a4cb4499fc47cc5038f84f37c94ebce5bc87dcd0f5e7c52d0e7",
+    "StableCLIPModel": "3a356b62ba9da96494f19067390b1e422b2c8ac227d55929151ce6799da0833b"
+  },
+  "changes_common_to_controls": [
+    "PAD keys excluded from visual-to-text cross attention in normal mode",
+    "Weibo follows original D3: full train CSVs for training, original test CSVs for per-epoch selection and automatic final reporting; no additional validation split",
+    "POT Sinkhorn may use gradient checkpointing, with checkpoint equivalence tested",
+    "Inactive modules frozen after identical initialization across variants",
+    "Singleton training batches excluded for BatchNorm; validation/test retain all samples"
+  ],
+  "local_method": "OT-guided whole-window content interaction and gated MIL; exact D3 statistics retained as d3_stats control",
+  "not_claimed": [
+    "real-data performance validation",
+    "guaranteed accuracy increase",
+    "guaranteed large ablation gaps",
+    "prior-art novelty clearance",
+    "bitwise replication of historical end-to-end training results"
+  ],
+  "data_protocol_revision": "2026-12-13: restored original Weibo train/test selection exactly as requested by the user; previous holdout implementation removed."
+}
